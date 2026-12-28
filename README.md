@@ -1,6 +1,14 @@
 # LimitGate
 
-Production-inspired multi-tenant API gateway and distributed rate limiter. Implements Redis Lua algorithms, hierarchical quotas, operator and tenant control plane, restricted proxy, resilience and a React dashboard backed by real telemetry. Milestone 4 verification was reported passed by the owner; local benchmark evidence is archived. Milestone 6 release candidate is prepared but not published or deployed.
+Production-inspired multi-tenant API gateway and distributed rate limiter. Implements Redis Lua algorithms, hierarchical quotas, operator and tenant control plane, restricted proxy, resilience and a React dashboard backed by real telemetry. Milestone 4 verification was reported passed by the owner; local benchmark evidence is archived. Milestone 6 is published and deployed as a single-instance free portfolio demo.
+
+## Live demo and release verification (28 December 2026)
+
+- [Live HTTPS dashboard](https://limitgate.onrender.com) · [CI verification](https://github.com/AryanCodes352/LimitGate/actions/runs/52277088795).
+- Deployed commit: `d0168e1`. CI passed 98 Vitest tests, 5 Playwright browser tests, type checking, lint, build, high-severity dependency audit and Docker build.
+- Live smoke checks: liveness and readiness passed (PostgreSQL and Redis up); unauthenticated admin and gateway requests rejected; operator login passed; absent hierarchical policies failed closed (503); authenticated request succeeded (200), exhausted exact quota returned 429 with Retry-After, and revoked key returned 401. Revocation was visible in the audit log. The temporary key was revoked and the console disconnected.
+- Dedicated Render Hobby workspace, Free Docker instance (0.1 CPU, 512 MB), dedicated Neon Free PostgreSQL 17 database, TLS verification, no card added, $0.00 billed at verification. Automatic deployment disabled. No existing project services were changed.
+- Embedded Redis is single-instance and ephemeral; quota state can reset on restart. Neither the hosted demo nor its cold starts are evidence of distributed throughput. All stress tests were local. The dashboard's static local-instance label is inaccurate on the hosted demo. Operator access remains private; public visitors can see the console but cannot administer it without credentials.
 
 ## Local setup (₹0)
 
@@ -29,8 +37,8 @@ The included SQL migration is the source of database constraints beyond Prisma s
 2. Atomic rate-limiting scripts and correctness tests.
 3. Tenant authentication, key lifecycle, routing, hierarchical quotas and conservative version transitions.
 4. Resilience, metrics and observability; owner reported verification passed.
-5. Dashboard and measured local k6 runs; latest browser and audit rechecks pending; strict latency target missed.
-6. Release candidate, Docker, CI and documentation prepared; publication/deployment pending.
+5. Dashboard and measured local k6 runs; CI browser and high-severity audit gates passed; strict latency target missed.
+6. Public repository, CI, Docker deployment and live smoke checks verified.
 
 ## Documents
 - [Architecture and diagrams](docs/architecture.md)
@@ -44,7 +52,7 @@ The included SQL migration is the source of database constraints beyond Prisma s
 - [Milestone 4 resilience and verification](docs/milestone-4-resilience.md)
 - [ADR 004: degraded enforcement and recovery](docs/adr/004-degraded-enforcement.md)
 
-Latest 500-RPS local run: 499.56 successful RPS, 13.11 ms added p95, 0.08% unexpected errors, zero dropped iterations (15 seconds). No tested capacity-sweep rate met all targets; two 60-second endurance runs at 100 RPS completed with zero errors/drops; added p95 was 9.73 ms then 13.70 ms (latest missed target). No cloud resources created.
+Latest 500-RPS local run: 499.56 successful RPS, 13.11 ms added p95, 0.08% unexpected errors, zero dropped iterations (15 seconds). No tested capacity-sweep rate met all targets; two 60-second endurance runs at 100 RPS completed with zero errors/drops; added p95 was 9.73 ms then 13.70 ms (latest missed target).
 
 ## Operator dashboard and benchmarks
 

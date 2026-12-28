@@ -21,9 +21,10 @@ describe('bounded public demo deployment',()=>{
   const dir=await mkdtemp(resolve(tmpdir(),'limitgate-public-'));
   await writeFile(resolve(dir,'index.html'),'<!doctype html><title>LimitGate test</title>');
   const control={store:{},limiter:{},adminToken:'a'.repeat(64)} as unknown as GatewayControl;
-  const server=createApp(async()=>({status:'ready',postgres:'up',redis:'up'}),control,{dashboardDir:dir}).listen(0,'127.0.0.1');
+  const server=createApp(async()=>({status:'ready',postgres:'up',redis:'up'}),control,{dashboardDir:dir,redisMode:'embedded'}).listen(0,'127.0.0.1');
   try{
    await once(server,'listening');const a=server.address();if(!a||typeof a==='string')throw new Error('No port');const base='http://127.0.0.1:'+a.port;
+   const readiness=await fetch(base+'/health/ready');expect(await readiness.json()).toEqual({status:'ready',postgres:'up',redis:'up',instanceMode:'hosted-embedded'});
    const root=await fetch(base);expect(root.status).toBe(200);expect(root.headers.get('content-security-policy')).toBe(dashboardCsp);expect(await root.text()).toContain('LimitGate test');
    const admin=await fetch(base+'/admin/metrics');expect(admin.status).toBe(401);expect(admin.headers.get('content-security-policy')).toContain("default-src 'none'");await admin.arrayBuffer();
    const api=await fetch(base+'/api/products');expect(api.status).toBe(401);await api.arrayBuffer();

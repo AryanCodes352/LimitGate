@@ -4,7 +4,7 @@ import { performance } from 'node:perf_hooks';
 import type { Readiness } from '@limitgate/shared';
 import { adminRouter, proxyRouter, gatewayError, type GatewayControl } from './control/routes.js';
 import { DemoAdmission,cachedReadiness,dashboardCsp } from './public-demo.js';
-export function createApp(readiness: () => Promise<Readiness>, control?: GatewayControl, demo?: {dashboardDir:string}) {
+export function createApp(readiness: () => Promise<Readiness>, control?: GatewayControl, demo?: {dashboardDir:string; redisMode:'embedded'|'remote'}) {
   const app = express();
   app.disable('x-powered-by');
   app.use((_req,res,next)=>{res.set({'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'; sandbox"});next();});
@@ -22,7 +22,7 @@ export function createApp(readiness: () => Promise<Readiness>, control?: Gateway
   app.get('/health/live', (_req, res) => { res.json({ status: 'alive' }); });
   app.get('/health/ready', async (_req, res) => {
     const result = await getReadiness();
-    res.status(result.status === 'ready' ? 200 : 503).json(result);
+    res.status(result.status === 'ready' ? 200 : 503).json({...result, instanceMode: demo ? (demo.redisMode==='embedded'?'hosted-embedded':'hosted-remote') : 'local'});
   });
   if (control) { app.use('/admin', adminRouter(control)); app.use('/api', proxyRouter(control)); }
   if(demo)app.use(express.static(demo.dashboardDir,{index:'index.html',dotfiles:'deny',setHeaders(res){res.setHeader('Content-Security-Policy',dashboardCsp);res.setHeader('Cache-Control','no-store');}}));

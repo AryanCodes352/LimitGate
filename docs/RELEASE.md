@@ -1,6 +1,6 @@
 # Release and free deployment runbook
 
-Status: release candidate prepared; no remote or cloud resource has been created. No public deployment is confirmed.
+Status: v0.1.0 published at [GitHub](https://github.com/AryanCodes352/LimitGate) and [live on Render](https://limitgate.onrender.com). See README for the verified deployed commit and live smoke evidence. The candidate-stage table below is retained as historical evidence, not the current release status.
 
 ## Gate 1 — local verification
 
@@ -55,7 +55,7 @@ After correctly configured free deployment, verify HTTPS root and /health/live, 
 
 Public demo is intentionally not a production SLA; keep measured local throughput separate from demo admission limits.
 
-## Release candidate verification (28 December 2026)
+## Historical release candidate verification (28 December 2026)
 
 | Check | Observed outcome |
 |---|---|
@@ -75,3 +75,7 @@ Public demo is intentionally not a production SLA; keep measured local throughpu
 The prepared CI also builds the Docker image, but passing the local TypeScript/dashboard build is not evidence that the container starts. No release tag, repo push, live URL, or live screenshot is claimed. All existing project cloud resources remain untouched. Actual cost incurred: Rs 0.
 
 
+
+## Deployment-mode label
+
+The dashboard reads the runtime instanceMode field from the gateway readiness response, including degraded readiness. Local development, hosted embedded Redis (single-instance and ephemeral), and hosted remote Redis are distinguished. Missing or unrecognized metadata displays “Instance mode unavailable”; no browser hostname inference is used. This does not expose connection strings or assert distributed guarantees.

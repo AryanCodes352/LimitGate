@@ -5,7 +5,7 @@ export type Tenant = {id:string;name:string;createdAt:string;_count:{clients:num
 export type Detail = Tenant & {clients:{id:string;name:string}[];endpoints:{id:string;method:string;path:string;cost:number;upstream:{baseUrl:string;enabled:boolean}}[];policies:Policy[]};
 export type Key = {id:string;prefix:string;createdAt:string;expiresAt:string|null;revokedAt:string|null;apiKey?:string};
 export type Audit = {id:string;actorId:string;action:string;targetId:string;details:unknown;createdAt:string};
-export type Health = {status:string;postgres:string;redis:string};
+export type Health = {status:string;postgres:string;redis:string;instanceMode?:string};
 export type Metrics = {requests:number;statuses:Record<string,number>;counters:Record<string,number>;latency:{meanMs:number|null;p50UpperMs:number|null;p95UpperMs:number|null;p99UpperMs:number|null;histogram:{upperBoundsMs:(number|null)[];counts:number[]}};process:{uptimeSeconds:number;rssBytes:number;heapUsedBytes:number;cpuUsageMicros:{user:number;system:number}};recentEvents:{type:string;at:string;detail?:string}[];resilience?:{redisDecisionState:string;fallbackEntries:number;scope:string};upstream?:{global:{active:number;limit:number};upstreams:{origin:string;active:number;limit:number;state:string;retryAfterMs:number}[]}};
 export async function request<T>(path:string,token:string,method='GET',body?:unknown,signal?:AbortSignal):Promise<T>{
   const res=await fetch(path,{method,headers:{authorization:'Bearer '+token,...(body===undefined?{}:{'content-type':'application/json'})},cache:'no-store',...(body===undefined?{}:{body:JSON.stringify(body)}),...(signal?{signal}:{})});

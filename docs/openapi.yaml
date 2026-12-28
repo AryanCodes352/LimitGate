@@ -209,3 +209,4 @@ components:
         status: { type: string, enum: [ready, not_ready] }
         postgres: { type: string, enum: [up, down] }
         redis: { type: string, enum: [up, down] }
+        instanceMode: { type: string, enum: [local, hosted-embedded, hosted-remote], description: Gateway runtime mode; not a claim of distributed enforcement }

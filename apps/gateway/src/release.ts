@@ -22,7 +22,7 @@ const upstream=createServer((req,res)=>{
   if(req.method==='GET'&&req.url==='/products'){res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({items:[],source:'LimitGate private demo upstream'}));return;}
   res.writeHead(404,{'Content-Type':'application/json'}).end('{"error":"NOT_FOUND"}');
 });
-const server=createApp(deps.readiness,deps.control,{dashboardDir});
+const server=createApp(deps.readiness,deps.control,{dashboardDir,redisMode:embedded?'embedded':'remote'});
 const listener=createServer(server);listener.headersTimeout=10000;listener.requestTimeout=15000;listener.keepAliveTimeout=5000;listener.maxHeadersCount=50;
 let shuttingDown=false;
 async function shutdown(code=0){

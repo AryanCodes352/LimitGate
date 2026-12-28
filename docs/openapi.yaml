@@ -1,0 +1,211 @@
+openapi: 3.0.3
+info:
+  title: LimitGate Gateway API
+  version: 0.1.0
+  description: Local gateway, operator API, resilience and dashboard inventory.
+servers:
+  - url: http://127.0.0.1:4100
+paths:
+  /health/live:
+    get:
+      responses:
+        '200':
+          description: Process is alive
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { type: string, enum: [alive] }
+  /health/ready:
+    get:
+      responses:
+        '200':
+          description: PostgreSQL and Redis respond
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Readiness'
+        '503':
+          description: At least one dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Readiness'
+  /admin/metrics:
+    get:
+      security: [{operator: []}]
+      responses:
+        '200': {description: Actual process-local metrics and resilience state}
+        '401': {description: Operator credential missing or invalid}
+  /admin/tenants:
+    get:
+      security: [{operator: []}]
+      responses:
+        '200': {description: Latest 100 tenants and aggregate inventory counts}
+        '401': {description: Operator credential missing or invalid}
+    post:
+      security: [{operator: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [name], properties: {name: {type: string}}}
+      responses:
+        '201': {description: Tenant created}
+        '401': {description: Operator credential missing or invalid}
+  /admin/tenants/{tenantId}:
+    parameters: [{$ref: '#/components/parameters/TenantId'}]
+    get:
+      security: [{operator: []}]
+      responses:
+        '200': {description: Tenant inventory with up to 100 clients, endpoints and active policies; no key secrets}
+        '404': {description: Tenant not found}
+  /admin/tenants/{tenantId}/audit:
+    parameters: [{$ref: '#/components/parameters/TenantId'}]
+    get:
+      security: [{operator: []}]
+      responses:
+        '200': {description: Latest 100 tenant-scoped audit events, read-only}
+  /admin/tenants/{tenantId}/clients:
+    parameters: [{$ref: '#/components/parameters/TenantId'}]
+    post:
+      security: [{operator: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [name], properties: {name: {type: string}}}
+      responses:
+        '201': {description: Client created}
+  /admin/tenants/{tenantId}/endpoints:
+    parameters: [{$ref: '#/components/parameters/TenantId'}]
+    post:
+      security: [{operator: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [method, path, baseUrl]
+              properties:
+                method: {type: string, enum: [GET, HEAD, POST, PUT, PATCH, DELETE]}
+                path: {type: string, example: /products}
+                baseUrl: {type: string, example: 'http://127.0.0.1:4101'}
+                cost: {type: integer, minimum: 1, maximum: 1000000}
+      responses:
+        '201': {description: Allowlisted route created}
+        '400': {description: Invalid route or upstream}
+  /admin/tenants/{tenantId}/clients/{clientId}/keys:
+    parameters: [{$ref: '#/components/parameters/TenantId'}, {$ref: '#/components/parameters/ClientId'}]
+    post:
+      security: [{operator: []}]
+      requestBody: {$ref: '#/components/requestBodies/KeyOptions'}
+      responses:
+        '201': {description: Key issued; raw apiKey returned once}
+    get:
+      security: [{operator: []}]
+      responses:
+        '200': {description: Key metadata only}
+  /admin/tenants/{tenantId}/keys/{keyId}/rotate:
+    parameters: [{$ref: '#/components/parameters/TenantId'}, {$ref: '#/components/parameters/KeyId'}]
+    post:
+      security: [{operator: []}]
+      requestBody: {$ref: '#/components/requestBodies/KeyOptions'}
+      responses:
+        '201': {description: Old key revoked and replacement returned once}
+  /admin/tenants/{tenantId}/keys/{keyId}:
+    parameters: [{$ref: '#/components/parameters/TenantId'}, {$ref: '#/components/parameters/KeyId'}]
+    delete:
+      security: [{operator: []}]
+      responses:
+        '200': {description: Key revoked}
+  /admin/tenants/{tenantId}/policies:
+    parameters: [{$ref: '#/components/parameters/TenantId'}]
+    post:
+      security: [{operator: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - {$ref: '#/components/schemas/Policy'}
+                - type: object
+                  required: [scope]
+                  properties:
+                    scope: {type: string, enum: [TENANT, CLIENT, ENDPOINT]}
+                    targetId: {type: string, format: uuid}
+      responses:
+        '201': {description: Policy created at version 1}
+  /admin/tenants/{tenantId}/policies/{policyId}:
+    parameters: [{$ref: '#/components/parameters/TenantId'}, {$ref: '#/components/parameters/PolicyId'}]
+    put:
+      security: [{operator: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - {$ref: '#/components/schemas/Policy'}
+                - type: object
+                  required: [expectedVersion]
+                  properties:
+                    expectedVersion: {type: integer, minimum: 1}
+      responses:
+        '200': {description: New immutable policy version activated}
+        '409': {description: Stale version or incompatible algorithm/window}
+  /api/{route}:
+    parameters:
+      - {name: route, in: path, required: true, schema: {type: string}, description: Registered tenant route segment; multi-segment routes also supported}
+    get:
+      security: [{apiKey: []}]
+      responses:
+        '200': {description: Allowlisted upstream JSON response}
+        '401': {description: Invalid, expired or revoked key}
+        '404': {description: Route not found for authenticated tenant}
+        '429':
+          description: Hierarchical quota exceeded
+          headers:
+            Retry-After: {schema: {type: integer}, description: Retry delay in seconds}
+            X-RateLimit-Remaining: {schema: {type: integer}, description: Minimum remaining requests at current cost}
+            X-RateLimit-Accuracy: {schema: {type: string, enum: [exact, approximate]}}
+        '502': {description: Restricted upstream failure or redirect blocked}
+        '503': {description: Quota state unavailable, circuit open or concurrency exhausted}
+        '504': {description: Upstream deadline exceeded}
+components:
+  securitySchemes:
+    operator: {type: http, scheme: bearer}
+    apiKey: {type: apiKey, in: header, name: X-API-Key}
+  parameters:
+    TenantId: {name: tenantId, in: path, required: true, schema: {type: string, format: uuid}}
+    ClientId: {name: clientId, in: path, required: true, schema: {type: string, format: uuid}}
+    KeyId: {name: keyId, in: path, required: true, schema: {type: string, format: uuid}}
+    PolicyId: {name: policyId, in: path, required: true, schema: {type: string, format: uuid}}
+  requestBodies:
+    KeyOptions:
+      required: false
+      content:
+        application/json:
+          schema: {type: object, properties: {expiresInSeconds: {type: integer, minimum: 1, maximum: 31536000}}}
+  schemas:
+    Policy:
+      type: object
+      required: [algorithm, capacity]
+      properties:
+        algorithm: {type: string, enum: [TOKEN_BUCKET, SLIDING_LOG, SLIDING_COUNTER]}
+        capacity: {type: integer, minimum: 1, maximum: 1000000}
+        shadow: {type: boolean, default: false}
+        failureMode: {type: string, enum: [CLOSED, OPEN, LOCAL], default: CLOSED}
+        refillMilliPerSecond: {type: integer, minimum: 1, maximum: 1000000000}
+        windowMs: {type: integer, minimum: 1, maximum: 86400000}
+    Readiness:
+      type: object
+      required: [status, postgres, redis]
+      properties:
+        status: { type: string, enum: [ready, not_ready] }
+        postgres: { type: string, enum: [up, down] }
+        redis: { type: string, enum: [up, down] }

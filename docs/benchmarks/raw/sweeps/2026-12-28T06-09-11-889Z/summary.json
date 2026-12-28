@@ -1,0 +1,34 @@
+{
+  "createdAt": "2026-12-28T06:09:11.899Z",
+  "scope": "local capacity sweep, one bounded run per rate, same 15s 100 VUs, cold gateway and dynamic update",
+  "hardware": {
+    "platform": "win32",
+    "arch": "x64",
+    "logicalCpus": 16,
+    "cpuModel": "13th Gen Intel(R) Core(TM) i5-13450HX",
+    "totalMemoryBytes": 16849256448
+  },
+  "results": [
+    {
+      "rate": 100,
+      "runId": "2026-12-28T06-09-11-889Z-100",
+      "status": "blocked",
+      "exitCode": 1,
+      "reason": "Incomplete report; full scenario set did not execute."
+    },
+    {
+      "rate": 250,
+      "runId": "2026-12-28T06-09-11-889Z-250",
+      "status": "not_attempted",
+      "reason": "Earlier shared infrastructure startup blocked; no repeated retries."
+    },
+    {
+      "rate": 500,
+      "runId": "2026-12-28T06-09-11-889Z-500",
+      "status": "not_attempted",
+      "reason": "Earlier shared infrastructure startup blocked; no repeated retries."
+    }
+  ],
+  "maxSustainableNormalRps": null,
+  "maxSustainableDuringUpdatesRps": null
+}

@@ -1,0 +1,44 @@
+name: Local-equivalent CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: limitgate
+          POSTGRES_PASSWORD: limitgate_ci_only
+          POSTGRES_DB: limitgate
+        ports:
+          - 55432:5432
+        options: --health-cmd "pg_isready -U limitgate" --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 56379:6379
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://limitgate:limitgate_ci_only@127.0.0.1:55432/limitgate?schema=public
+      REDIS_URL: redis://127.0.0.1:56379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run typecheck:tools
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:m4
+      - run: npm run build
+      - run: npm audit --audit-level=high
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: docker build --tag limitgate-release-check:ci .

@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+**/node_modules
+**/dist
+**/generated
+.local
+test-results
+playwright-report
+coverage
+*.log
+docs
+benchmarks
+tests

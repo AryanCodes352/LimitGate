@@ -1,0 +1,99 @@
+{
+  "createdAt": "2026-12-28T06:11:57.593Z",
+  "scope": "local capacity sweep, one bounded run per rate, same 15s 100 VUs, cold gateway and dynamic update",
+  "hardware": {
+    "platform": "win32",
+    "arch": "x64",
+    "logicalCpus": 16,
+    "cpuModel": "13th Gen Intel(R) Core(TM) i5-13450HX",
+    "totalMemoryBytes": 16849256448
+  },
+  "results": [
+    {
+      "rate": 100,
+      "runId": "2026-12-28T06-11-57-591Z-100",
+      "status": "completed",
+      "exitCode": 1,
+      "normal": {
+        "scenario": "gateway",
+        "accepted": 1500,
+        "requestRps": 99.99613214960846,
+        "successRps": 99.99613214960846,
+        "p95Ms": 11.730855,
+        "addedP95Ms": 10.566155,
+        "unexpectedErrorRate": 0,
+        "droppedIterations": 0,
+        "pass": false
+      },
+      "duringUpdate": {
+        "scenario": "update",
+        "accepted": 1500,
+        "requestRps": 99.9983706932135,
+        "successRps": 99.9983706932135,
+        "p95Ms": 12.068114999999999,
+        "addedP95Ms": 10.903414999999999,
+        "unexpectedErrorRate": 0,
+        "droppedIterations": 0,
+        "pass": false
+      }
+    },
+    {
+      "rate": 250,
+      "runId": "2026-12-28T06-11-57-591Z-250",
+      "status": "completed",
+      "exitCode": 1,
+      "normal": {
+        "scenario": "gateway",
+        "accepted": 3751,
+        "requestRps": 249.9267992988857,
+        "successRps": 249.9267992988857,
+        "p95Ms": 14.68855,
+        "addedP95Ms": 13.2976,
+        "unexpectedErrorRate": 0,
+        "droppedIterations": 0,
+        "pass": false
+      },
+      "duringUpdate": {
+        "scenario": "update",
+        "accepted": 3750,
+        "requestRps": 249.8796546266031,
+        "successRps": 249.87965462660313,
+        "p95Ms": 10.53398999999999,
+        "addedP95Ms": 9.14303999999999,
+        "unexpectedErrorRate": 0,
+        "droppedIterations": 0,
+        "pass": true
+      }
+    },
+    {
+      "rate": 500,
+      "runId": "2026-12-28T06-11-57-591Z-500",
+      "status": "completed",
+      "exitCode": 1,
+      "normal": {
+        "scenario": "gateway",
+        "accepted": 7495,
+        "requestRps": 499.9585989489752,
+        "successRps": 499.55868539162367,
+        "p95Ms": 13.7636,
+        "addedP95Ms": 13.112760000000002,
+        "unexpectedErrorRate": 0.0007998933475536596,
+        "droppedIterations": 0,
+        "pass": false
+      },
+      "duringUpdate": {
+        "scenario": "update",
+        "accepted": 7501,
+        "requestRps": 499.87415180083076,
+        "successRps": 499.87415180083076,
+        "p95Ms": 24.5991,
+        "addedP95Ms": 23.94826,
+        "unexpectedErrorRate": 0,
+        "droppedIterations": 0,
+        "pass": false
+      }
+    }
+  ],
+  "maxSustainableNormalRps": null,
+  "maxSustainableDuringUpdatesRps": null
+}

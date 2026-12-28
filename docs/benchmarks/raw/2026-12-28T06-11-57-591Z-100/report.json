@@ -1,0 +1,1949 @@
+{
+  "createdAt": "2026-12-28T06:11:58.427Z",
+  "scope": "local; two independent Redis/DB clients and HTTP servers in one Node process",
+  "results": [
+    {
+      "scenario": "direct",
+      "exitCode": 0,
+      "raw": "direct.json",
+      "accepted": 1501,
+      "acceptedTenantA": 1501,
+      "acceptedTenantB": 0,
+      "denied": 0,
+      "exactQuotaViolations": null,
+      "unintendedRejections": null,
+      "wallMs": 15125,
+      "cpuMicros": {
+        "user": 610000,
+        "system": 328000
+      },
+      "maxRssBytes": 100851712,
+      "updateError": null,
+      "recovery": null,
+      "counterDeltas": {
+        "quota_redis": 0,
+        "quota_local": 0,
+        "quota_open": 0,
+        "quota_closed": 0,
+        "quota_rejected": 0,
+        "redis_outages": 0,
+        "redis_recoveries": 0,
+        "shadow_denied": 0,
+        "shadow_unavailable": 0,
+        "backpressure_rejected": 0,
+        "global_backpressure_rejected": 0,
+        "upstream_backpressure_rejected": 0,
+        "circuit_rejected": 0,
+        "upstream_success": 0,
+        "upstream_failure": 0
+      },
+      "stageHistograms": {
+        "gatewayA": {
+          "upperBoundsMs": [
+            0.25,
+            0.5,
+            1,
+            2,
+            3,
+            5,
+            8,
+            10,
+            15,
+            20,
+            30,
+            50,
+            100,
+            250,
+            500,
+            1000,
+            3000,
+            10000,
+            30000,
+            null
+          ],
+          "counts": {
+            "admission": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbBeforeQuota": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbPoolAcquire": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbTenantLock": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbSnapshotRead": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "quota": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "proxy": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "gatewayB": {
+          "upperBoundsMs": [
+            0.25,
+            0.5,
+            1,
+            2,
+            3,
+            5,
+            8,
+            10,
+            15,
+            20,
+            30,
+            50,
+            100,
+            250,
+            500,
+            1000,
+            3000,
+            10000,
+            30000,
+            null
+          ],
+          "counts": {
+            "admission": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbBeforeQuota": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbPoolAcquire": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbTenantLock": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbSnapshotRead": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "quota": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "proxy": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "eventLoopDelayMs": {
+        "p95": 19.857407,
+        "p99": 20.283391,
+        "max": 24.117247
+      },
+      "metrics": {
+        "iterations": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1501,
+            "rate": 100.05836715863875
+          }
+        },
+        "http_req_blocked": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 0.05760286475682877,
+            "min": 0,
+            "med": 0,
+            "p(95)": 0.5131,
+            "p(99)": 1.3028,
+            "max": 1.6552
+          }
+        },
+        "http_req_receiving": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "min": 0,
+            "med": 0,
+            "p(95)": 0.5929,
+            "p(99)": 0.7948,
+            "max": 1.0953,
+            "avg": 0.11314450366422389
+          }
+        },
+        "vus_max": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+          }
+        },
+        "dropped_iterations": {
+          "thresholds": {
+            "count==0": {
+              "ok": true
+            }
+          },
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "data_sent": {
+          "type": "counter",
+          "contains": "data",
+          "values": {
+            "count": 118579,
+            "rate": 7904.611005532461
+          }
+        },
+        "http_req_connecting": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 0.05365636242504996,
+            "min": 0,
+            "med": 0,
+            "p(95)": 0.5106,
+            "p(99)": 1.2324,
+            "max": 1.6552
+          }
+        },
+        "data_received": {
+          "type": "counter",
+          "contains": "data",
+          "values": {
+            "count": 276184,
+            "rate": 18410.73955718953
+          }
+        },
+        "unintended_rejections": {
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          },
+          "thresholds": {
+            "count==0": {
+              "ok": true
+            }
+          },
+          "type": "counter"
+        },
+        "accepted_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1501,
+            "rate": 100.05836715863875
+          }
+        },
+        "vus": {
+          "contains": "default",
+          "values": {
+            "value": 0,
+            "min": 0,
+            "max": 0
+          },
+          "type": "gauge"
+        },
+        "http_req_tls_handshaking": {
+          "values": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "iteration_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "min": 0,
+            "med": 0.7103,
+            "p(95)": 1.5176,
+            "p(99)": 2.329,
+            "max": 3.6542,
+            "avg": 0.7552564290473024
+          }
+        },
+        "http_req_failed": {
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1501
+          },
+          "type": "rate",
+          "contains": "default"
+        },
+        "http_req_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 0.5869732844770158,
+            "min": 0,
+            "med": 0.5365,
+            "p(95)": 1.1647,
+            "p(99)": 1.394,
+            "max": 3.2019
+          }
+        },
+        "http_req_sending": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(99)": 0,
+            "max": 1.0233,
+            "avg": 0.002722918054630247,
+            "min": 0,
+            "med": 0,
+            "p(95)": 0
+          }
+        },
+        "http_req_waiting": {
+          "values": {
+            "avg": 0.47110586275816163,
+            "min": 0,
+            "med": 0.5107,
+            "p(95)": 1.0218,
+            "p(99)": 1.1852,
+            "max": 3.2019
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "accepted_tenant_b": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "http_reqs": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1501,
+            "rate": 100.05836715863875
+          }
+        },
+        "quota_denials": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "unexpected_errors": {
+          "thresholds": {
+            "rate<0.001": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "passes": 0,
+            "fails": 1501,
+            "rate": 0
+          }
+        },
+        "accepted_tenant_a": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1501,
+            "rate": 100.05836715863875
+          }
+        },
+        "http_req_duration{expected_response:true}": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 0.5869732844770158,
+            "min": 0,
+            "med": 0.5365,
+            "p(95)": 1.1647,
+            "p(99)": 1.394,
+            "max": 3.2019
+          }
+        }
+      }
+    },
+    {
+      "scenario": "gateway",
+      "exitCode": 0,
+      "raw": "gateway.json",
+      "accepted": 1500,
+      "acceptedTenantA": 1500,
+      "acceptedTenantB": 0,
+      "denied": 0,
+      "exactQuotaViolations": null,
+      "unintendedRejections": null,
+      "wallMs": 15084,
+      "cpuMicros": {
+        "user": 2968000,
+        "system": 1766000
+      },
+      "maxRssBytes": 169144320,
+      "updateError": null,
+      "recovery": null,
+      "counterDeltas": {
+        "quota_redis": 1500,
+        "quota_local": 0,
+        "quota_open": 0,
+        "quota_closed": 0,
+        "quota_rejected": 0,
+        "redis_outages": 0,
+        "redis_recoveries": 0,
+        "shadow_denied": 0,
+        "shadow_unavailable": 0,
+        "backpressure_rejected": 0,
+        "global_backpressure_rejected": 0,
+        "upstream_backpressure_rejected": 0,
+        "circuit_rejected": 0,
+        "upstream_success": 1500,
+        "upstream_failure": 0
+      },
+      "stageHistograms": {
+        "gatewayA": {
+          "upperBoundsMs": [
+            0.25,
+            0.5,
+            1,
+            2,
+            3,
+            5,
+            8,
+            10,
+            15,
+            20,
+            30,
+            50,
+            100,
+            250,
+            500,
+            1000,
+            3000,
+            10000,
+            30000,
+            null
+          ],
+          "counts": {
+            "admission": [
+              0,
+              0,
+              0,
+              0,
+              97,
+              599,
+              583,
+              149,
+              63,
+              3,
+              2,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbBeforeQuota": [
+              0,
+              0,
+              0,
+              200,
+              455,
+              541,
+              279,
+              17,
+              3,
+              1,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbPoolAcquire": [
+              2,
+              464,
+              857,
+              148,
+              21,
+              2,
+              1,
+              0,
+              1,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbTenantLock": [
+              0,
+              86,
+              889,
+              485,
+              33,
+              3,
+              2,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbSnapshotRead": [
+              0,
+              0,
+              200,
+              732,
+              297,
+              257,
+              10,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "quota": [
+              0,
+              0,
+              1017,
+              444,
+              32,
+              5,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "proxy": [
+              0,
+              616,
+              757,
+              101,
+              22,
+              3,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "gatewayB": {
+          "upperBoundsMs": [
+            0.25,
+            0.5,
+            1,
+            2,
+            3,
+            5,
+            8,
+            10,
+            15,
+            20,
+            30,
+            50,
+            100,
+            250,
+            500,
+            1000,
+            3000,
+            10000,
+            30000,
+            null
+          ],
+          "counts": {
+            "admission": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbBeforeQuota": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbPoolAcquire": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbTenantLock": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbSnapshotRead": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "quota": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "proxy": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "eventLoopDelayMs": {
+        "p95": 11.436031,
+        "p99": 14.344191,
+        "max": 16.809983
+      },
+      "metrics": {
+        "vus_max": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "max": 100,
+            "value": 100,
+            "min": 100
+          }
+        },
+        "http_req_duration{expected_response:true}": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(99)": 15.116648999999999,
+            "max": 88.1866,
+            "avg": 6.674926533333338,
+            "min": 2.015,
+            "med": 6.0121,
+            "p(95)": 11.730855
+          }
+        },
+        "data_received": {
+          "type": "counter",
+          "contains": "data",
+          "values": {
+            "count": 825000,
+            "rate": 54997.87268228465
+          }
+        },
+        "vus": {
+          "contains": "default",
+          "values": {
+            "value": 0,
+            "min": 0,
+            "max": 1
+          },
+          "type": "gauge"
+        },
+        "http_req_blocked": {
+          "contains": "time",
+          "values": {
+            "avg": 0.02320926666666667,
+            "min": 0,
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0.5289090000000001,
+            "max": 1.0219
+          },
+          "type": "trend"
+        },
+        "http_req_waiting": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 6.476482199999998,
+            "min": 2.015,
+            "med": 5.765499999999999,
+            "p(95)": 11.265744999999997,
+            "p(99)": 15.116648999999999,
+            "max": 87.6803
+          }
+        },
+        "data_sent": {
+          "type": "counter",
+          "contains": "data",
+          "values": {
+            "count": 252000,
+            "rate": 16799.35020113422
+          }
+        },
+        "dropped_iterations": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          },
+          "thresholds": {
+            "count==0": {
+              "ok": true
+            }
+          }
+        },
+        "unexpected_errors": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1500
+          },
+          "thresholds": {
+            "rate<0.001": {
+              "ok": true
+            }
+          }
+        },
+        "unintended_rejections": {
+          "values": {
+            "count": 0,
+            "rate": 0
+          },
+          "thresholds": {
+            "count==0": {
+              "ok": true
+            }
+          },
+          "type": "counter",
+          "contains": "default"
+        },
+        "http_req_tls_handshaking": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0
+          }
+        },
+        "http_req_sending": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "min": 0,
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0.571,
+            "avg": 0.0024817999999999997
+          }
+        },
+        "http_req_receiving": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 0.19596253333333352,
+            "min": 0,
+            "med": 0,
+            "p(95)": 0.9509049999999999,
+            "p(99)": 1.2986529999999985,
+            "max": 1.8548
+          }
+        },
+        "http_req_failed": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1500
+          }
+        },
+        "accepted_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1500,
+            "rate": 99.99613214960846
+          }
+        },
+        "http_req_duration": {
+          "values": {
+            "avg": 6.674926533333338,
+            "min": 2.015,
+            "med": 6.0121,
+            "p(95)": 11.730855,
+            "p(99)": 15.116648999999999,
+            "max": 88.1866
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "http_req_connecting": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0.5273059999999999,
+            "max": 1.0219,
+            "avg": 0.021331,
+            "min": 0
+          }
+        },
+        "iterations": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1500,
+            "rate": 99.99613214960846
+          }
+        },
+        "accepted_tenant_b": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "count": 0
+          }
+        },
+        "iteration_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 6.834267533333342,
+            "min": 2.015,
+            "med": 6.1953499999999995,
+            "p(95)": 11.835484999999998,
+            "p(99)": 15.440957999999998,
+            "max": 89.2312
+          }
+        },
+        "http_reqs": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1500,
+            "rate": 99.99613214960846
+          }
+        },
+        "quota_denials": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "count": 0
+          }
+        },
+        "accepted_tenant_a": {
+          "values": {
+            "count": 1500,
+            "rate": 99.99613214960846
+          },
+          "type": "counter",
+          "contains": "default"
+        }
+      }
+    },
+    {
+      "scenario": "update",
+      "exitCode": 0,
+      "raw": "update.json",
+      "accepted": 1500,
+      "acceptedTenantA": 1500,
+      "acceptedTenantB": 0,
+      "denied": 0,
+      "exactQuotaViolations": null,
+      "unintendedRejections": null,
+      "wallMs": 15114,
+      "cpuMicros": {
+        "user": 2407000,
+        "system": 1860000
+      },
+      "maxRssBytes": 201220096,
+      "updateError": null,
+      "recovery": null,
+      "counterDeltas": {
+        "quota_redis": 1500,
+        "quota_local": 0,
+        "quota_open": 0,
+        "quota_closed": 0,
+        "quota_rejected": 0,
+        "redis_outages": 0,
+        "redis_recoveries": 0,
+        "shadow_denied": 0,
+        "shadow_unavailable": 0,
+        "backpressure_rejected": 0,
+        "global_backpressure_rejected": 0,
+        "upstream_backpressure_rejected": 0,
+        "circuit_rejected": 0,
+        "upstream_success": 1500,
+        "upstream_failure": 0
+      },
+      "stageHistograms": {
+        "gatewayA": {
+          "upperBoundsMs": [
+            0.25,
+            0.5,
+            1,
+            2,
+            3,
+            5,
+            8,
+            10,
+            15,
+            20,
+            30,
+            50,
+            100,
+            250,
+            500,
+            1000,
+            3000,
+            10000,
+            30000,
+            null
+          ],
+          "counts": {
+            "admission": [
+              0,
+              0,
+              0,
+              0,
+              85,
+              445,
+              696,
+              178,
+              87,
+              4,
+              2,
+              1,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbBeforeQuota": [
+              0,
+              0,
+              0,
+              140,
+              311,
+              735,
+              285,
+              20,
+              7,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbPoolAcquire": [
+              0,
+              313,
+              861,
+              302,
+              18,
+              3,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbTenantLock": [
+              0,
+              49,
+              768,
+              648,
+              29,
+              3,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbSnapshotRead": [
+              0,
+              0,
+              159,
+              745,
+              372,
+              201,
+              17,
+              4,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "quota": [
+              0,
+              1,
+              907,
+              555,
+              32,
+              3,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "proxy": [
+              0,
+              524,
+              767,
+              192,
+              12,
+              4,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "gatewayB": {
+          "upperBoundsMs": [
+            0.25,
+            0.5,
+            1,
+            2,
+            3,
+            5,
+            8,
+            10,
+            15,
+            20,
+            30,
+            50,
+            100,
+            250,
+            500,
+            1000,
+            3000,
+            10000,
+            30000,
+            null
+          ],
+          "counts": {
+            "admission": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbBeforeQuota": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbPoolAcquire": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbTenantLock": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dbSnapshotRead": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "quota": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "proxy": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "eventLoopDelayMs": {
+        "p95": 11.231231,
+        "p99": 14.082047,
+        "max": 18.628607
+      },
+      "metrics": {
+        "iteration_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "min": 1.8218,
+            "med": 6.99555,
+            "p(95)": 12.410055,
+            "p(99)": 15.001056999999998,
+            "max": 80.0338,
+            "avg": 7.367079400000003
+          }
+        },
+        "unintended_rejections": {
+          "thresholds": {
+            "count==0": {
+              "ok": true
+            }
+          },
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "count": 0
+          }
+        },
+        "http_req_waiting": {
+          "values": {
+            "min": 1.8218,
+            "med": 6.584899999999999,
+            "p(95)": 11.84993,
+            "p(99)": 14.869789999999998,
+            "max": 80.0338,
+            "avg": 6.99671926666667
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "vus_max": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+          }
+        },
+        "http_reqs": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1500,
+            "rate": 99.9983706932135
+          }
+        },
+        "http_req_connecting": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 0.021035799999999997,
+            "min": 0,
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0.546812,
+            "max": 1.3992
+          }
+        },
+        "accepted_tenant_a": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1500,
+            "rate": 99.9983706932135
+          }
+        },
+        "unexpected_errors": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1500
+          },
+          "thresholds": {
+            "rate<0.001": {
+              "ok": true
+            }
+          }
+        },
+        "http_req_blocked": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(95)": 0,
+            "p(99)": 0.563708,
+            "max": 1.3992,
+            "avg": 0.0237884,
+            "min": 0,
+            "med": 0
+          }
+        },
+        "data_sent": {
+          "type": "counter",
+          "contains": "data",
+          "values": {
+            "count": 252000,
+            "rate": 16799.72627645987
+          }
+        },
+        "iterations": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1500,
+            "rate": 99.9983706932135
+          }
+        },
+        "accepted_requests": {
+          "contains": "default",
+          "values": {
+            "count": 1500,
+            "rate": 99.9983706932135
+          },
+          "type": "counter"
+        },
+        "data_received": {
+          "type": "counter",
+          "contains": "data",
+          "values": {
+            "count": 825000,
+            "rate": 54999.10388126743
+          }
+        },
+        "http_req_duration{expected_response:true}": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(95)": 12.068114999999999,
+            "p(99)": 15.001056999999998,
+            "max": 80.0338,
+            "avg": 7.209124133333342,
+            "min": 1.8218,
+            "med": 6.77265
+          }
+        },
+        "http_req_failed": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1500
+          }
+        },
+        "vus": {
+          "contains": "default",
+          "values": {
+            "value": 0,
+            "min": 0,
+            "max": 1
+          },
+          "type": "gauge"
+        },
+        "http_req_tls_handshaking": {
+          "contains": "time",
+          "values": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0
+          },
+          "type": "trend"
+        },
+        "http_req_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "min": 1.8218,
+            "med": 6.77265,
+            "p(95)": 12.068114999999999,
+            "p(99)": 15.001056999999998,
+            "max": 80.0338,
+            "avg": 7.209124133333342
+          }
+        },
+        "http_req_receiving": {
+          "contains": "time",
+          "values": {
+            "med": 0,
+            "p(95)": 0.9789999999999999,
+            "p(99)": 1.5108039999999998,
+            "max": 1.7772,
+            "avg": 0.20746226666666667,
+            "min": 0
+          },
+          "type": "trend"
+        },
+        "accepted_tenant_b": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "count": 0
+          }
+        },
+        "dropped_iterations": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          },
+          "thresholds": {
+            "count==0": {
+              "ok": true
+            }
+          }
+        },
+        "http_req_sending": {
+          "values": {
+            "avg": 0.0049426,
+            "min": 0,
+            "med": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 1.0074
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "quota_denials": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        }
+      }
+    }
+  ],
+  "completed": true,
+  "workload": {
+    "rate": 100,
+    "seconds": 15,
+    "preAllocatedVUs": 100,
+    "maxVUs": 100
+  },
+  "targetCheck": {
+    "gatewayAddedP95Ms": 10.566155,
+    "pass": false
+  }
+}

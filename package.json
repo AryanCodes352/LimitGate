@@ -1,0 +1,52 @@
+{
+  "name": "limitgate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @limitgate/gateway",
+    "dev:dashboard": "npm run dev --workspace @limitgate/dashboard",
+    "dev:upstream": "npm run dev --workspace @limitgate/mock-upstream",
+    "typecheck": "npm run db:generate && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "npm run db:generate && npm run build --workspaces --if-present",
+    "db:generate": "npm run generate --workspace @limitgate/database",
+    "db:migrate": "npm run migrate --workspace @limitgate/database",
+    "db:validate": "npm run validate --workspace @limitgate/database",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down",
+    "verify:connectivity": "npm run verify --workspace @limitgate/gateway",
+    "test:redis": "vitest run --config vitest.redis.config.ts",
+    "test:postgres": "vitest run --config vitest.postgres.config.ts",
+    "test:gateway": "vitest run --config vitest.gateway.config.ts",
+    "test:m3": "tsx scripts/test-milestone3.ts",
+    "test:m4": "tsx scripts/test-milestone3.ts",
+    "test:browser": "playwright test",
+    "bench:local": "tsx scripts/benchmark.ts",
+    "typecheck:tools": "tsc -p tsconfig.tools.json",
+    "bench:direct": "tsx scripts/benchmark-direct.ts",
+    "bench:sweep": "tsx scripts/benchmark-sweep.ts",
+    "bench:endurance": "tsx scripts/benchmark-endurance.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "effect": "3.22.6",
+    "mysql2": "3.27.0"
+  }
+}

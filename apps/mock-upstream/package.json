@@ -1,0 +1,20 @@
+{
+  "name": "@limitgate/mock-upstream",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "@limitgate/shared": "0.1.0",
+    "dotenv": "17.4.2"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "tsx": "4.23.16"
+  }
+}

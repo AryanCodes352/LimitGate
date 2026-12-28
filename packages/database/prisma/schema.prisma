@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client"
+  output = "../generated"
+}
+datasource db {
+  provider = "postgresql"
+}
+enum Algorithm {
+  TOKEN_BUCKET
+  SLIDING_LOG
+  SLIDING_COUNTER
+}
+enum PolicyScope {
+  TENANT
+  CLIENT
+  ENDPOINT
+}
+enum FailureMode {
+  OPEN
+  CLOSED
+  LOCAL
+}
+model Tenant {
+  id String @id @default(uuid()) @db.Uuid
+  name String
+  createdAt DateTime @default(now())
+  clients Client[]
+  endpoints Endpoint[]
+  policies Policy[]
+  audits AuditEvent[]
+}
+model Client {
+  id String @id @default(uuid()) @db.Uuid
+  tenantId String @db.Uuid
+  name String
+  createdAt DateTime @default(now())
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  keys ApiKey[]
+  policies Policy[]
+  @@unique([tenantId, id])
+}
+model ApiKey {
+  id String @id @default(uuid()) @db.Uuid
+  tenantId String @db.Uuid
+  clientId String @db.Uuid
+  prefix String @unique
+  digest String @unique
+  createdAt DateTime @default(now())
+  expiresAt DateTime?
+  revokedAt DateTime?
+  client Client @relation(fields: [tenantId, clientId], references: [tenantId, id], onDelete: Restrict)
+  @@index([tenantId, clientId])
+}
+model Endpoint {
+  id String @id @default(uuid()) @db.Uuid
+  tenantId String @db.Uuid
+  method String
+  path String
+  upstreamId String @db.Uuid
+  cost Int @default(1)
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  upstream Upstream @relation(fields: [upstreamId], references: [id], onDelete: Restrict)
+  policies Policy[]
+  @@unique([tenantId, id])
+  @@unique([tenantId, method, path])
+}
+model Upstream {
+  id String @id @default(uuid()) @db.Uuid
+  name String @unique
+  baseUrl String @unique
+  enabled Boolean @default(false)
+  endpoints Endpoint[]
+}
+model Policy {
+  id String @id @default(uuid()) @db.Uuid
+  tenantId String @db.Uuid
+  scope PolicyScope
+  clientId String? @db.Uuid
+  endpointId String? @db.Uuid
+  activeVersion Int?
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  client Client? @relation(fields: [tenantId, clientId], references: [tenantId, id], onDelete: Restrict)
+  endpoint Endpoint? @relation(fields: [tenantId, endpointId], references: [tenantId, id], onDelete: Restrict)
+  versions PolicyVersion[] @relation("PolicyHistory")
+  active PolicyVersion? @relation("ActivePolicy", fields: [id, activeVersion], references: [policyId, version], onDelete: Restrict)
+  createdAt DateTime @default(now())
+  @@index([tenantId, scope])
+  @@unique([id, activeVersion])
+}
+model PolicyVersion {
+  policyId String @db.Uuid
+  version Int
+  algorithm Algorithm
+  capacity Int
+  refillMilliPerSecond Int?
+  windowMs Int?
+  shadow Boolean @default(false)
+  failureMode FailureMode @default(CLOSED)
+  createdAt DateTime @default(now())
+  policy Policy @relation("PolicyHistory", fields: [policyId], references: [id], onDelete: Restrict)
+  activeFor Policy? @relation("ActivePolicy")
+  @@id([policyId, version])
+}
+model AuditEvent {
+  id String @id @default(uuid()) @db.Uuid
+  tenantId String @db.Uuid
+  actorId String
+  action String
+  targetId String
+  details Json
+  createdAt DateTime @default(now())
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  @@index([tenantId, createdAt])
+}

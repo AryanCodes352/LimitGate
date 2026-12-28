@@ -1,0 +1,10 @@
+import express from 'express';
+import { config } from 'dotenv';
+import { fileURLToPath } from 'node:url';
+import { port } from '@limitgate/shared';
+config({ path: fileURLToPath(new URL('../../../.env', import.meta.url)), quiet: true });
+const app = express();
+app.disable('x-powered-by');
+app.get('/health', (_req, res) => { res.json({ status: 'up' }); });
+app.get('/products', (_req, res) => { res.json({ items: [] }); });
+app.listen(port(process.env.UPSTREAM_PORT, 4101), '127.0.0.1');

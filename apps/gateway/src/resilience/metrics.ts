@@ -1,0 +1,18 @@
+import { performance } from 'node:perf_hooks';
+const bounds=[1,5,10,25,50,100,250,500,1000,3000,10000,30000];
+export type TimingStage='admission'|'dbBeforeQuota'|'dbPoolAcquire'|'dbTenantLock'|'dbSnapshotRead'|'quota'|'proxy';
+const timingBounds=[0.25,0.5,1,2,3,5,8,10,15,20,30,50,100,250,500,1000,3000,10000,30000];
+export type Metric='quota_redis'|'quota_local'|'quota_open'|'quota_closed'|'quota_rejected'|'redis_outages'|'redis_recoveries'|'shadow_denied'|'shadow_unavailable'|'backpressure_rejected'|'global_backpressure_rejected'|'upstream_backpressure_rejected'|'circuit_rejected'|'upstream_success'|'upstream_failure';
+export class Observability {
+  private readonly counts:Record<Metric,number>={quota_redis:0,quota_local:0,quota_open:0,quota_closed:0,quota_rejected:0,redis_outages:0,redis_recoveries:0,shadow_denied:0,shadow_unavailable:0,backpressure_rejected:0,global_backpressure_rejected:0,upstream_backpressure_rejected:0,circuit_rejected:0,upstream_success:0,upstream_failure:0};
+  private readonly statuses:Record<string,number>={}; private readonly durations=Array<number>(bounds.length+1).fill(0);private requests=0;private totalMs=0;
+  private readonly stageCounts:Record<TimingStage,number[]>={admission:Array<number>(timingBounds.length+1).fill(0),dbBeforeQuota:Array<number>(timingBounds.length+1).fill(0),dbPoolAcquire:Array<number>(timingBounds.length+1).fill(0),dbTenantLock:Array<number>(timingBounds.length+1).fill(0),dbSnapshotRead:Array<number>(timingBounds.length+1).fill(0),quota:Array<number>(timingBounds.length+1).fill(0),proxy:Array<number>(timingBounds.length+1).fill(0)};
+  private readonly events:{type:string;at:string;detail?:string}[]=[];
+  constructor(private readonly logger:(line:string)=>void=line=>console.info(line)) {}
+  inc(metric:Metric,by=1){this.counts[metric]+=by;}
+  event(type:string,detail?:string){const item={type,at:new Date().toISOString(),...(detail?{detail}:{})};if(this.events.length===100)this.events.shift();this.events.push(item);this.logger(JSON.stringify({event:'gateway.event',...item}));}
+  request(requestId:string,area:'api'|'admin'|'health'|'other',status:number,start:number){const ms=Math.max(0,performance.now()-start);this.requests++;this.totalMs+=ms;const key=String(status>=100&&status<=599?status:0);this.statuses[key]=(this.statuses[key]??0)+1;const index=bounds.findIndex(v=>ms<=v);this.durations[index<0?bounds.length:index]!++;this.logger(JSON.stringify({event:'gateway.request',requestId,area,status,durationMs:Number(ms.toFixed(2))}));}
+  timing(stage:TimingStage,ms:number){if(!Number.isFinite(ms)||ms<0)return;const index=timingBounds.findIndex(v=>ms<=v);this.stageCounts[stage][index<0?timingBounds.length:index]!++;}
+  timingSnapshot(){return {upperBoundsMs:[...timingBounds,null],counts:Object.fromEntries(Object.entries(this.stageCounts).map(([key,counts])=>[key,[...counts]])) as Record<TimingStage,number[]>};}
+  snapshot(){const percentile=(p:number)=>{if(!this.requests)return null;const target=Math.ceil(this.requests*p);let cumulative=0;for(let i=0;i<this.durations.length;i++){cumulative+=this.durations[i]!;if(cumulative>=target)return bounds[i]??null;}return null;};return {requests:this.requests,statuses:{...this.statuses},counters:{...this.counts},latency:{meanMs:this.requests?this.totalMs/this.requests:null,p50UpperMs:percentile(.5),p95UpperMs:percentile(.95),p99UpperMs:percentile(.99),histogram:{upperBoundsMs:[...bounds,null],counts:[...this.durations]}},process:{uptimeSeconds:process.uptime(),rssBytes:process.memoryUsage().rss,heapUsedBytes:process.memoryUsage().heapUsed,cpuUsageMicros:process.cpuUsage()},stages:this.timingSnapshot(),recentEvents:this.events.map(x=>({...x})),scope:'single-instance' as const};}
+}

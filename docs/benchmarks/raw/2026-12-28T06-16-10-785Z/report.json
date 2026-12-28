@@ -1,0 +1,12 @@
+{
+  "createdAt": "2026-12-28T06:16:10.790Z",
+  "scope": "local; two independent Redis/DB clients and HTTP servers in one Node process",
+  "results": [],
+  "completed": false,
+  "workload": {
+    "rate": 100,
+    "seconds": 60,
+    "preAllocatedVUs": 100,
+    "maxVUs": 100
+  }
+}

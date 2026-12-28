@@ -4,9 +4,9 @@ Production-inspired multi-tenant API gateway and distributed rate limiter. Imple
 
 ## Live demo and release verification (28 December 2026)
 
-- [Live HTTPS dashboard](https://limitgate.onrender.com) · [CI verification](https://github.com/AryanCodes352/LimitGate/actions/runs/52277088795).
-- Deployed commit: `d0168e1`. CI passed 98 Vitest tests, 5 Playwright browser tests, type checking, lint, build, high-severity dependency audit and Docker build.
-- Live smoke checks: liveness and readiness passed (PostgreSQL and Redis up); unauthenticated admin and gateway requests rejected; operator login passed; absent hierarchical policies failed closed (503); authenticated request succeeded (200), exhausted exact quota returned 429 with Retry-After, and revoked key returned 401. Revocation was visible in the audit log. The temporary key was revoked and the console disconnected.
+- [Live HTTPS dashboard](https://limitgate.onrender.com) · [CI verification](https://github.com/AryanCodes352/LimitGate/actions/runs/52279778828).
+- Deployed commit: `b02a6a9`. CI passed 98 Vitest tests, 6 Playwright browser tests, type checking, lint, build, high-severity dependency audit and Docker build.
+- Final live smoke checks (28 Dec 2026): HTTPS liveness and readiness passed (PostgreSQL and Redis up; `instanceMode: hosted-embedded`); corrected sidebar label verified; unauthenticated admin and gateway requests denied; arbitrary proxy path returned NOT_FOUND; operator login passed; authenticated request succeeded (200), exhausted exact Redis quota returned 429 with Retry-After: 995, and revoked key returned 401. Revocation was visible in the audit log; the disposable key was revoked and the console disconnected. Earlier release smoke also verified absent hierarchical policies fail closed (503).
 - Dedicated Render Hobby workspace, Free Docker instance (0.1 CPU, 512 MB), dedicated Neon Free PostgreSQL 17 database, TLS verification, no card added, $0.00 billed at verification. Automatic deployment disabled. No existing project services were changed.
 - Embedded Redis is single-instance and ephemeral; quota state can reset on restart. Neither the hosted demo nor its cold starts are evidence of distributed throughput. All stress tests were local. The gateway now reports its runtime deployment mode via readiness; the dashboard distinguishes local development, hosted ephemeral single-instance Redis, and hosted remote Redis. Operator access remains private; public visitors can see the console but cannot administer it without credentials.
 
@@ -68,4 +68,14 @@ Set a unique operator token in the existing project .env (never commit it), star
 - [Secure zero-cost release runbook](docs/RELEASE.md)
 - [Interview notes and evidence-backed resume bullets](docs/INTERVIEW.md)
 
+## Live dashboard screenshots
 
+Actual hosted smoke-test session, 28 December 2026. These are process-local observations, not a throughput benchmark. Operator and API-key fields contain no credentials.
+
+### Live gateway overview
+
+<img width="660" alt="Live gateway overview showing measured smoke-test traffic, actual dependency health, and hosted single-instance Redis label" src="https://github.com/user-attachments/assets/79ed01c9-8934-4a61-b87a-823a297e9a8a" />
+
+### Request simulator: exact Redis quota rejection
+
+<img width="660" alt="Live 429 response with exact Redis decision and Retry-After, with API key field cleared" src="https://github.com/user-attachments/assets/8836e0cd-a34c-48db-9043-d3f28b0367d3" />
